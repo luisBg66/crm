@@ -1,0 +1,15 @@
+Options -Indexes
+RewriteEngine On
+
+# Servir assets desde la raíz del proyecto (no desde /public)
+# Si el DocumentRoot apunta a /public, esto no es necesario.
+
+# Bloquear acceso a carpetas internas
+RewriteRule ^(config|src|vendor)/ - [F,L]
+
+# Si el archivo existe, servirlo directo
+RewriteCond %{REQUEST_FILENAME} -f
+RewriteRule ^ - [L]
+
+# Todo lo demás -> index.php
+RewriteRule ^(.*)$ /index.php [QSA,L]
